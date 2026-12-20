@@ -3,7 +3,7 @@ import json
 from fastapi import FastAPI, Request
 from fastapi.responses import PlainTextResponse
 
-from app.database.requests import set_info_uuid
+from database.requests import set_info_uuid
 
 app = FastAPI()
 
