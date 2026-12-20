@@ -1,6 +1,6 @@
 import secrets
-from app.database.models import async_session, Admins
-from app.database.models import User
+from database.models import async_session, Admins
+from database.models import User
 from sqlalchemy import select, update, desc, func, result_tuple
 
 
