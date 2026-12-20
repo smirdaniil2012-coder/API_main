@@ -1,0 +1,28 @@
+#uvicorn api.main:app --reload
+import json
+from fastapi import FastAPI, Request
+from fastapi.responses import PlainTextResponse
+
+from app.database.requests import set_info_uuid
+
+app = FastAPI()
+
+return_text = "I3Byb2ZpbGUtdGl0bGU6IEBkZmhnc2RfYm90CiNwcm9maWxlLXdlYi1wYWdlLXVybDogaHR0cHM6Ly90Lm1lL2RmaGdzZF9ib3QKI3N1cHBvcnQtdXJsOiBodHRwczovL3QubWUvZGZoZ3NkX2JvdAp2bGVzczovL2R1bW15QDAuMC4wLjA6MT9zZWN1cml0eT1ub25lJmVuY3J5cHRpb249bm9uZSZoZWFkZXJUeXBlPW5vbmUmdHlwZT10Y3AjJUQwJUEzJUQxJTgxJUQwJUJGJUQwJUI1JUQxJTg4JUQwJUJEJUQwJUJFJTIwJUQwJUJGJUQxJTgwJUQwJUI4JUQwJUJDJUQwJUI1JUQwJUJEJUQwJUI1JUQwJUJEJUQwJUJF"
+
+
+
+@app.get("/{base}", response_class=PlainTextResponse)
+async def save_headers(base: str, request: Request):
+    head = dict(request.headers)
+
+    try:
+        head.pop("host")
+    except KeyError:
+        pass
+
+    set_user_info = await set_info_uuid(base, json.dumps(head))
+
+    if set_user_info:
+        return PlainTextResponse(return_text, 200)
+    else:
+        return PlainTextResponse("Not found", 404)
