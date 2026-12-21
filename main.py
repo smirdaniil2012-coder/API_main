@@ -23,6 +23,6 @@ async def save_headers(base: str, request: Request):
     set_user_info = await set_info_uuid(base, json.dumps(head))
 
     if set_user_info:
-        return PlainTextResponse(return_text, 200)
+        return PlainTextResponse(head, 200)
     else:
         return PlainTextResponse("Not found", 404)
