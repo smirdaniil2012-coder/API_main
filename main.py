@@ -22,7 +22,7 @@ def get_clean_headers(request: Request) -> dict:
 
 @app.get("/{base}", response_class=PlainTextResponse)
 async def save_headers(base: str, request: Request):
-    head = get_clean_headers(request.headers)
+    head = get_clean_headers(request)
 
     try:
         head.pop("host")
