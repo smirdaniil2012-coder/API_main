@@ -1,0 +1,32 @@
+from sqlalchemy import BigInteger, String
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
+from sqlalchemy.ext.asyncio import AsyncAttrs, async_sessionmaker, create_async_engine, AsyncSession
+import os
+
+url = os.getenv("BD")
+
+
+engine = create_async_engine(url=url, pool_recycle=280, pool_pre_ping=True, pool_size=2, max_overflow=1)
+
+async_session = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
+
+
+class Base(AsyncAttrs, DeclarativeBase):
+    pass
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    TG_id = mapped_column(BigInteger)
+    uuid: Mapped[str] = mapped_column(String)
+    hwid: Mapped[str] = mapped_column(String)
+
+    def __repr__(self):
+        return f"User(id={self.id}, TG_id={self.TG_id}, HWID={self.hwid})"
+
+
+async def async_main():
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)

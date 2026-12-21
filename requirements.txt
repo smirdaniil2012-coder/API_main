@@ -1,0 +1,4 @@
+sqlalchemy[asyncio]
+fastapi
+uvicorn
+asyncpg
