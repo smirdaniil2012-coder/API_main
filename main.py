@@ -9,7 +9,7 @@ app = FastAPI()
 
 return_text = "I3Byb2ZpbGUtdGl0bGU6IEBkZmhnc2RfYm90CiNwcm9maWxlLXdlYi1wYWdlLXVybDogaHR0cHM6Ly90Lm1lL2RmaGdzZF9ib3QKI3N1cHBvcnQtdXJsOiBodHRwczovL3QubWUvZGZoZ3NkX2JvdAp2bGVzczovL2R1bW15QDAuMC4wLjA6MT9zZWN1cml0eT1ub25lJmVuY3J5cHRpb249bm9uZSZoZWFkZXJUeXBlPW5vbmUmdHlwZT10Y3AjJUQwJUEzJUQxJTgxJUQwJUJGJUQwJUI1JUQxJTg4JUQwJUJEJUQwJUJFJTIwJUQwJUJGJUQxJTgwJUQwJUI4JUQwJUJDJUQwJUI1JUQwJUJEJUQwJUI1JUQwJUJEJUQwJUJF"
 VERCEL_PREFIXES = ("x-vercel-", "x-forwarded-", "forwarded")
-VERCEL_EXACT = {"x-real-ip", "x-matched-path", "x-invoke-path", "x-invoke-query"}
+VERCEL_EXACT = {"x-real-ip", "x-matched-path", "x-invoke-path", "x-invoke-query", "accept", "x-min-bytecode-size", "x-max-bytecode-size"}
 
 def get_clean_headers(request: Request) -> dict:
     clean = {}
